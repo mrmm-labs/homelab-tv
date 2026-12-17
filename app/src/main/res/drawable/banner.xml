@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 16:9 banner: a rack of three servers with status lights. Own art. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#0B0F14" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#1B2530" android:pathData="M60,34h104v34h-104zM60,74h104v34h-104zM60,114h104v34h-104z" />
+    <path android:fillColor="#30A46C" android:pathData="M72,46h14v10h-14zM72,86h14v10h-14z" />
+    <path android:fillColor="#F5A524" android:pathData="M72,126h14v10h-14z" />
+    <path android:fillColor="#E5484D" android:pathData="M96,46h14v10h-14z" />
+    <path android:fillColor="#F2F5F8" android:pathData="M190,62h20v10h-20zM190,92h58v10h-58zM190,122h42v10h-42z" />
+</vector>
