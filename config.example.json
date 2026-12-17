@@ -1,0 +1,48 @@
+{
+  "prometheus": { "url": "https://prometheus.example.lan" },
+  "alertmanager": { "url": "https://alertmanager.example.lan" },
+  "auth": { "type": "none", "user": "", "password": "", "token": "" },
+  "pollSeconds": 60,
+
+  "rules": {
+    "redSeverities": ["critical"],
+    "ignoreSeverities": ["info", "none"],
+    "redHealth": ["Degraded", "Missing"],
+    "amberHealth": ["Progressing"],
+    "amberSync": ["OutOfSync"]
+  },
+
+  "groups": {
+    "by": "auto",
+    "hide": ["^test-"],
+    "rules": [{ "match": "^(sonarr|radarr|jellyfin)$", "group": "Media" }]
+  },
+
+  "screensaver": {
+    "enabled": true,
+    "everyMinutes": 5,
+    "dashboardSeconds": 60,
+    "whileRed": true
+  },
+
+  "overlay": { "enabled": true, "seconds": 10 },
+
+  "queries": {
+    "apps": "argocd_app_info",
+    "appsFallback": "sum by (namespace) (kube_deployment_spec_replicas) - sum by (namespace) (kube_deployment_status_replicas_available)",
+    "nodesTotal": "count(node_uname_info)",
+    "nodesUp": "count(node_uname_info and on(instance) (up == 1))",
+    "targetsDown": "count(up == 0)",
+    "podsReady": "sum by (namespace) (kube_pod_status_ready{condition=\"true\"})",
+    "podsTotal": "count by (namespace) (kube_pod_status_ready{condition=\"true\"})",
+    "restarts24h": "sum by (namespace) (increase(kube_pod_container_status_restarts_total[24h]))",
+    "cpu": "sum by (namespace) (rate(container_cpu_usage_seconds_total{container!=\"\"}[5m]))",
+    "memory": "sum by (namespace) (container_memory_working_set_bytes{container!=\"\"})"
+  },
+  "alerts": {
+    "path": "/api/v2/alerts?active=true&silenced=false&inhibited=false",
+    "namespaceLabel": "namespace"
+  },
+
+  "demo": false
+}
